@@ -11,12 +11,18 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - run: sudo apt-get update && sudo apt-get install -y zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
       - run: pip install buildozer setuptools "cython==0.29.36"
-      - run: yes | buildozer -v android debug
-      - name: Preinstall stable build-tools
+
+      - name: Pre-create SDK and install stable build-tools
         run: |
-          yes | $HOME/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager \
-            --sdk_root=$HOME/.buildozer/android/platform/android-sdk \
-            "build-tools;37.0.0"
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p $SDK
+          cd $SDK
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip
+          unzip -q commandlinetools-linux-6514223_latest.zip
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;37.0.0" "platforms;android-33"
+          ls -d $SDK/build-tools/*
+
       - run: yes | buildozer -v android debug
+
       - uses: actions/upload-artifact@v4
         with: { name: HappyJumper-apk, path: bin/*.apk }
