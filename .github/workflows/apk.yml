@@ -11,6 +11,6 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - run: sudo apt-get update && sudo apt-get install -y zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
       - run: pip install buildozer setuptools "cython==0.29.36"
-      - run: test -f font.ttf && buildozer android debug
+      - run: yes | buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with: { name: HappyJumper-apk, path: bin/*.apk }
