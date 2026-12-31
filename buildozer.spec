@@ -15,3 +15,6 @@ android.archs = arm64-v8a, armeabi-v7a
 
 [buildozer]
 log_level = 2
+android.build_tools_version = 37.0.0
+android.api = 33
+android.minapi = 21
